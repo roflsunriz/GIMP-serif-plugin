@@ -1,0 +1,6 @@
+title: ''
+body:
+  - type: textarea
+    attributes:
+      label: 質問
+      description: 環境、試した手順、知りたいことを記載してください。

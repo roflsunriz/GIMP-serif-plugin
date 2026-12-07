@@ -1,0 +1,6 @@
+title: ''
+body:
+  - type: textarea
+    attributes:
+      label: 提案
+      description: 実現したい結果と利用場面を記載してください。

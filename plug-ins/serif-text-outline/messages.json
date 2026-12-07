@@ -1,0 +1,38 @@
+{
+  "ja": {
+    "title": "テキストの二重縁取り",
+    "menu": "テキストの二重縁取りを作成・更新…",
+    "description": "選択したテキストの二重縁取りを作成・更新します。文字を編集したあとも使えます。",
+    "reuse-settings": "前回の縁取り設定を使う(_U)",
+    "inner-width": "内側の縁取りの太さ(_I) (px)",
+    "inner-color": "内側の縁取り色(_W)",
+    "outer-width": "外側の囲みの太さ(_J) (px)",
+    "outer-color": "外側の囲み色(_K)",
+    "help": "文字を編集してから、対象のテキストレイヤーを選んで実行してください。前回の設定がある場合、その設定を使って縁取りを更新します。設定を変更するときはチェックを外してください。",
+    "group": "縁取り: {text}",
+    "inner": "内側の縁取り",
+    "outer": "外側の囲み",
+    "error.text": "対象のテキストレイヤーを選んでください。複数選択もできます。",
+    "error.metadata": "縁取りの管理情報が壊れているか、未対応の形式です。対象の縁取りグループを手動で削除してから再実行してください。",
+    "error.render": "縁取りを作成できませんでした: {detail}。対象のテキストと設定を確認してください。",
+    "error.color": "色は #RRGGBB 形式で入力してください（例: #ffffff）。"
+  },
+  "en": {
+    "title": "Double text outline",
+    "menu": "Create or update double text outline…",
+    "description": "Create or update two outlines for selected text layers, including after text edits.",
+    "reuse-settings": "Re_use previous outline settings",
+    "inner-width": "_Inner outline width (px)",
+    "inner-color": "Inner outline color (_W)",
+    "outer-width": "Outer outline width (_J) (px)",
+    "outer-color": "Outer outline color (_K)",
+    "help": "Edit your text, select its text layer and run this command. Existing outline settings are reused when available. Uncheck the option to change settings. Multiple text layers can be selected.",
+    "group": "Outline: {text}",
+    "inner": "Inner outline",
+    "outer": "Outer outline",
+    "error.text": "Select one or more text layers.",
+    "error.metadata": "Outline metadata is damaged or has an unsupported version. Remove the affected outline group manually, then run again.",
+    "error.render": "Could not create the outlines: {detail}. Check the text layers and settings.",
+    "error.color": "Enter a color in #RRGGBB format, for example #ffffff."
+  }
+}

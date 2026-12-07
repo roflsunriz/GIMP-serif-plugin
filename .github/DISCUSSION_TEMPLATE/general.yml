@@ -1,0 +1,6 @@
+title: ''
+body:
+  - type: textarea
+    attributes:
+      label: 話題
+      description: プラグインに関する意見や利用例を記載してください。
