@@ -1,0 +1,9 @@
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'LICENSE']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'tools/**', 'tests/**', 'pyproject.toml', 'VERSION']
+plugin:
+  - changed-files:
+      - any-glob-to-any-file: ['plug-ins/**']

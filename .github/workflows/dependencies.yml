@@ -1,0 +1,31 @@
+name: Monthly dependency maintenance
+on:
+  schedule:
+    # 12:17-23:17 JST on the 28th; wait for Dependabot and its checks.
+    - cron: '17 3-14 28 * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: monthly-dependencies
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Merge only verified Dependabot updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Delayed schedule runs must not merge outside the approved date.
+          [[ $(TZ=Asia/Tokyo date +%d) == 28 ]] || exit 0
+          prs=$(gh pr list --author 'app/dependabot' --base main --state open --limit 100 --json number,headRefOid,isDraft,statusCheckRollup)
+          while read -r number head; do
+            # Re-read checks immediately before merging and pin the expected head.
+            gh pr checks "$number" || { echo "PR $number: checks pending or failed"; continue; }
+            gh pr merge "$number" --squash --delete-branch --match-head-commit "$head"
+          done < <(jq -r '.[] | select(.isDraft == false) | select((.statusCheckRollup | length) > 0) | select(all(.statusCheckRollup[]; (.conclusion == "SUCCESS") or (.state == "SUCCESS"))) | "\(.number) \(.headRefOid)"' <<< "$prs")

@@ -5,11 +5,14 @@
 
 ## インストール
 
-1. GIMP の「編集 → 設定 → フォルダー → プラグイン」で、利用者用のプラグインフォルダーを確認します。
-2. このリポジトリの `plug-ins` にある **`serif-dialogue` と `serif-text-outline` の両フォルダー**を、その場所にコピーします。フォルダー内の Python ファイルと JSON ファイルもすべて必要です。
-3. GIMP を再起動します。
+1. [最新リリース](https://github.com/roflsunriz/GIMP-serif-plugin/releases/latest)から `gimp-serif-plugins-<バージョン>.zip` をダウンロードし、展開します。
+2. GIMP の「編集 → 設定 → フォルダー → プラグイン」で、利用者用のプラグインフォルダーを確認します。
+3. 展開した **`serif-dialogue` と `serif-text-outline` の両フォルダー**を、その場所にコピーします。フォルダー内の Python ファイルと JSON ファイルもすべて必要です。
+4. GIMP を再起動します。
 
-配布用 ZIP を使う場合は、展開した同名の 2 フォルダーをコピーしてください。
+ソースから導入する場合は、このリポジトリの `plug-ins` 内の同名の 2 フォルダーをコピーしてください。
+ZIP の版は同梱の `VERSION`、変更内容は `CHANGELOG.md` で確認できます。
+配布ファイルの SHA-256 はリリースに添付した `SHA256SUMS.txt` に掲載しています。
 Linux / macOS では両フォルダーの同名 `.py` ファイルに実行権限も必要です。
 縁取りだけを使う場合は `serif-text-outline` 単独でインストールできます。
 GIMP に付属する Python / PyGObject を使います。追加の Python パッケージは不要です。

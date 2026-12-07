@@ -11,6 +11,7 @@ from pathlib import Path
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gimp", help="Path to a GIMP 3 console executable")
+    parser.add_argument("--plugins", type=Path, help="Extracted release directory to test")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     executable = args.gimp or shutil.which("gimp-console-3.0") or shutil.which("gimp-console-3.2")
@@ -28,12 +29,17 @@ def main() -> int:
     # GIMP watches entry-point mtimes, but helper modules also change during development.
     (profile / "pluginrc").unlink(missing_ok=True)
     (profile / "theme.css").write_text("/* Isolated test profile. */\n", encoding="utf-8")
-    plugin_path = "${gimp_plug_in_dir}/plug-ins" + os.pathsep + (root / "plug-ins").as_posix()
+    plugins = (args.plugins or root / "plug-ins").resolve()
+    for plugin in ("serif-dialogue", "serif-text-outline"):
+        if not (plugins / plugin / f"{plugin}.py").is_file():
+            parser.error(f"Missing plug-in entry point: {plugins / plugin}")
+    plugin_path = "${gimp_plug_in_dir}/plug-ins" + os.pathsep + plugins.as_posix()
     gimprc = profile / "gimprc"
     gimprc.write_text(f'(plug-in-path "{plugin_path}")\n', encoding="utf-8")
     env = os.environ.copy()
     env["GIMP3_DIRECTORY"] = str(profile)
     env["SERIF_TEST_ROOT"] = str(root)
+    env["SERIF_PLUGIN_ROOT"] = str(plugins)
     script = root / "tests" / "gimp_integration.py"
     command = (
         f"exec(compile(open({str(script)!r}, encoding='utf-8').read(), {str(script)!r}, 'exec'))"

@@ -12,7 +12,8 @@ gi.require_version("Gegl", "0.4")
 from gi.repository import Gegl, Gimp, Gio
 
 ROOT = Path(os.environ["SERIF_TEST_ROOT"])
-sys.path.insert(0, str(ROOT / "plug-ins" / "serif-dialogue"))
+PLUGINS = Path(os.environ.get("SERIF_PLUGIN_ROOT", str(ROOT / "plug-ins")))
+sys.path.insert(0, str(PLUGINS / "serif-dialogue"))
 
 from serif_core import LayoutError
 from serif_render import render
@@ -249,7 +250,7 @@ print("DIALOG_TABS_INPUT_IMAGE_TOGGLE_OK")
 import runpy
 
 module = runpy.run_path(
-    str(ROOT / "plug-ins" / "serif-text-outline" / "serif-text-outline.py"),
+    str(PLUGINS / "serif-text-outline" / "serif-text-outline.py"),
     run_name="outline_plugin_test",
 )
 outline_config = outline.create_config()
