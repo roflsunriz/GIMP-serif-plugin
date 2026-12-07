@@ -42,6 +42,13 @@ PDB が読むプラグインと、検証が直接読み込むモジュール・�
 公開後は ZIP と `SHA256SUMS.txt` をダウンロードし、SHA-256 と収録ファイルを検証する。
 詳細と公開失敗時の再開方法は `how-to-update.md` を参照。
 
+2026-12-07、[0.1.0 の Release](https://github.com/roflsunriz/GIMP-serif-plugin/actions/runs/47827307484) は
+4組の Checks と公開ジョブがすべて成功。
+[公開リリース](https://github.com/roflsunriz/GIMP-serif-plugin/releases/tag/v0.1.0)から認証なしで ZIP と
+`SHA256SUMS.txt` を取得し、SHA-256 の一致、全収録ファイルの内容とメタデータを確認した。
+取得した ZIP の展開先でも、GIMP 3.2.4 の全統合検証が成功した。
+圧縮ライブラリの違いによりローカル生成 ZIP と公開 ZIP の圧縮サイズは異なるが、収録ファイルの内容は一致する。
+
 ## 未実施・手動で確認する範囲
 
 - GIMP 3.0 実機、Linux / macOS 実機、将来のメジャーバージョンでの動作。
